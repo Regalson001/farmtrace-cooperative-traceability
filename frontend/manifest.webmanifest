@@ -1,0 +1,17 @@
+
+{
+    "name": "FarmTrace Cooperative Traceability",
+    "short_name": "FarmTrace",
+    "description": "Offline-first agricultural cooperative weigh-in and export traceability platform.",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#f4f6f2",
+    "theme_color": "#10251d",
+    "categories": [
+        "business",
+        "productivity",
+        "utilities"
+    ]
+}
