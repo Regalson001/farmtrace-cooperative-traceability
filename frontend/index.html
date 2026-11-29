@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#10251d">
+    <meta name="description" content="FarmTrace agricultural cooperative traceability and export management platform.">
+
+    <title>FarmTrace | Cooperative Intelligence</title>
+
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="stylesheet" href="/styles.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="topbar">
+    <a href="/" class="brand">
+        <span class="brand-icon">F</span>
+        <span>
+            FARMTRACE
+            <small>COOPERATIVE INTELLIGENCE</small>
+        </span>
+    </a>
+
+    <div class="top-actions">
+        <span id="network-status" class="network-badge">
+            Checking connection
+        </span>
+
+        <span id="queue-count" class="queue-badge">
+            0 pending
+        </span>
+    </div>
+</header>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <p class="nav-label">WORKSPACE</p>
+
+        <button class="nav-item active" data-page="overview">
+            <span>◈</span> Overview
+        </button>
+
+        <button class="nav-item" data-page="weighin">
+            <span>⚖</span> Field weigh-in
+        </button>
+
+        <button class="nav-item" data-page="farmers">
+            <span>♙</span> Farmers
+        </button>
+
+        <button class="nav-item" data-page="lots">
+            <span>▦</span> Export lots
+        </button>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>Field system active</strong>
+                    <small>Offline synchronization enabled</small>
+                </div>
+            </div>
+
+            <p class="sidebar-version">FARMTRACE v1.0.0</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <!-- OVERVIEW -->
+
+        <section class="page active" id="overview">
+
+            <div class="welcome-row">
+                <div>
+                    <p class="eyebrow">COOPERATIVE OPERATIONS / DASHBOARD</p>
+                    <h1>Harvest intelligence.</h1>
+                    <p class="muted">
+                        Monitor farmer collections, weigh-ins and export consolidation.
+                    </p>
+                </div>
+
+                <button class="primary-button" onclick="navigate('weighin')">
+                    + New weigh-in
+                </button>
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-heading">
+                        <span>REGISTERED FARMERS</span>
+                        <span class="stat-icon">♙</span>
+                    </div>
+                    <strong id="stat-farmers">0</strong>
+                    <small>Cooperative members</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-heading">
+                        <span>TOTAL WEIGH-INS</span>
+                        <span class="stat-icon">⚖</span>
+                    </div>
+                    <strong id="stat-weighins">0</strong>
+                    <small>Recorded harvest slips</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-heading">
+                        <span>HARVEST VOLUME</span>
+                        <span class="stat-icon">◉</span>
+                    </div>
+                    <strong id="stat-weight">0 kg</strong>
+                    <small>Total recorded net weight</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-heading">
+                        <span>EXPORT LOTS</span>
+                        <span class="stat-icon">▦</span>
+                    </div>
+                    <strong id="stat-lots">0</strong>
+                    <small>Created export batches</small>
+                </article>
+
+            </div>
+
+            <div class="content-grid">
+
+                <section class="content-card">
+                    <div class="card-heading">
+                        <div>
+                            <p class="eyebrow">COLLECTION ACTIVITY</p>
+                            <h2>Recent weigh-ins</h2>
+                        </div>
+
+                        <button class="text-button" onclick="navigate('weighin')">
+                            View all →
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>SLIP</th>
+                                    <th>FARMER</th>
+                                    <th>CROP</th>
+                                    <th>NET KG</th>
+                                    <th>GRADE</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="overview-slips">
+                                <tr>
+                                    <td colspan="5">Loading records...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="content-card">
+                    <div class="card-heading">
+                        <div>
+                            <p class="eyebrow">EXPORT OPERATIONS</p>
+                            <h2>Recent lots</h2>
+                        </div>
+                    </div>
+
+                    <div id="overview-lots" class="activity-list">
+                        <p class="muted">No export lots available.</p>
+                    </div>
+                </section>
+
+            </div>
+
+        </section>
+
+
+        <!-- FIELD WEIGH-IN -->
+
+        <section class="page" id="weighin">
+
+            <div class="page-heading">
+                <p class="eyebrow">FIELD OPERATIONS / 01</p>
+                <h1>Harvest weigh-in</h1>
+                <p class="muted">
+                    Record farmer collections, quality information and farm location.
+                </p>
+            </div>
+
+            <div class="content-card form-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h2>Collection record</h2>
+                        <p class="muted">Complete the weigh-in information below.</p>
+                    </div>
+
+                    <span class="live-label">FIELD ENTRY</span>
+                </div>
+
+                <form id="weigh-form">
+
+                    <div class="form-grid">
+
+                        <label>
+                            Farmer
+                            <select id="farmer_id" required>
+                                <option value="">Select farmer</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Crop
+                            <select id="crop">
+                                <option>Avocado</option>
+                                <option>Coffee</option>
+                                <option>Tea</option>
+                                <option>Macadamia</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Gross weight (kg)
+                            <input id="gross_kg" type="number" min="0.001" step="0.001" required placeholder="0.000">
+                        </label>
+
+                        <label>
+                            Tare weight (kg)
+                            <input id="tare_kg" type="number" min="0" step="0.001" value="0">
+                        </label>
+
+                        <label>
+                            Moisture percentage
+                            <input id="moisture_pct" type="number" min="0" max="100" step="0.1" placeholder="Optional">
+                        </label>
+
+                        <label>
+                            Quality grade
+                            <select id="grade">
+                                <option>Grade A</option>
+                                <option>Grade B</option>
+                                <option>Grade C</option>
+                                <option>Unclassified</option>
+                            </select>
+                        </label>
+
+                    </div>
+
+                    <div class="weight-summary">
+                        <span>CALCULATED NET WEIGHT</span>
+                        <strong id="net-preview">0.000 KG</strong>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="section-title">
+                            <h3>Farm location</h3>
+                            <span class="muted">GPS coordinates</span>
+                        </div>
+
+                        <div class="gps-grid">
+                            <input id="latitude" type="number" step="any" placeholder="Latitude">
+                            <input id="longitude" type="number" step="any" placeholder="Longitude">
+
+                            <button type="button" id="gps-btn" class="secondary-button">
+                                Locate farm
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <label>
+                            Collection notes
+                            <textarea id="notes" rows="3" placeholder="Additional harvest or quality observations..."></textarea>
+                        </label>
+                    </div>
+
+                    <div class="form-footer">
+                        <span id="form-message" class="form-message"></span>
+
+                        <button type="submit" class="primary-button">
+                            Save weigh-in →
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+
+        </section>
+
+
+        <!-- FARMERS -->
+
+        <section class="page" id="farmers">
+
+            <div class="page-heading">
+                <p class="eyebrow">PRODUCER MANAGEMENT / 02</p>
+                <h1>Farmer registry</h1>
+                <p class="muted">
+                    Manage cooperative members and their farm identities.
+                </p>
+            </div>
+
+            <div class="content-card form-card">
+
+                <div class="card-heading">
+                    <h2>Register a farmer</h2>
+                </div>
+
+                <form id="farmer-form">
+
+                    <div class="form-grid">
+
+                        <label>
+                            Farmer identification code
+                            <input id="farmer_code" required placeholder="KIR-001">
+                        </label>
+
+                        <label>
+                            Full name
+                            <input id="full_name" required placeholder="Farmer's full name">
+                        </label>
+
+                        <label>
+                            Phone number
+                            <input id="phone" placeholder="+254...">
+                        </label>
+
+                        <label>
+                            Cooperative
+                            <input id="cooperative" placeholder="Cooperative name">
+                        </label>
+
+                        <label>
+                            Farm / plot name
+                            <input id="farm_name" placeholder="Farm identification">
+                        </label>
+
+                        <label>
+                            Farm latitude
+                            <input id="farm_latitude" type="number" step="any" placeholder="Optional">
+                        </label>
+
+                        <label>
+                            Farm longitude
+                            <input id="farm_longitude" type="number" step="any" placeholder="Optional">
+                        </label>
+
+                    </div>
+
+                    <div class="form-footer">
+                        <span class="muted">Farmer codes must be unique.</span>
+
+                        <button type="submit" class="primary-button">
+                            Register farmer →
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="content-card">
+                <div class="card-heading">
+                    <h2>Registered producers</h2>
+                    <span id="farmer-total" class="live-label">0 FARMERS</span>
+                </div>
+
+                <div id="farmers-list" class="data-list"></div>
+            </div>
+
+        </section>
+
+
+        <!-- EXPORT LOTS -->
+
+        <section class="page" id="lots">
+
+            <div class="page-heading">
+                <p class="eyebrow">SUPPLY CHAIN / 03</p>
+                <h1>Export consolidation</h1>
+                <p class="muted">
+                    Group farmer harvest records into traceable export lots.
+                </p>
+            </div>
+
+            <div class="content-card form-card">
+
+                <div class="card-heading">
+                    <h2>Create export lot</h2>
+                </div>
+
+                <form id="lot-form">
+
+                    <div class="form-grid">
+
+                        <label>
+                            Export lot reference
+                            <input id="lot_code" required placeholder="AV-2026-001">
+                        </label>
+
+                        <label>
+                            Crop
+                            <select id="lot-crop">
+                                <option>Avocado</option>
+                                <option>Coffee</option>
+                                <option>Tea</option>
+                                <option>Macadamia</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Destination market
+                            <input id="destination" value="EU">
+                        </label>
+
+                        <label>
+                            Container reference
+                            <input id="container_ref" placeholder="Optional container ID">
+                        </label>
+
+                    </div>
+
+                    <div class="form-footer">
+                        <span class="muted">Lot references must be unique.</span>
+
+                        <button type="submit" class="primary-button">
+                            Create export lot →
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="content-card">
+                <div class="card-heading">
+                    <h2>Export batches</h2>
+                </div>
+
+                <div id="lots-list" class="data-list"></div>
+            </div>
+
+        </section>
+
+        <footer class="app-footer">
+            <span>FARMTRACE / COOPERATIVE INTELLIGENCE</span>
+            <span>OFFLINE-FIRST AGRITECH PLATFORM</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="/app.js"></script>
+
+</body>
+</html>
